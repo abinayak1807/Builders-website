@@ -1,0 +1,172 @@
+/* Navbar CSS */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #074561;
+  padding: 0 28px;
+  height: 76px;
+}
+
+.navbar-logo img {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-menu li a {
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-auth .login {
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navbar-auth .divider {
+  color: #fff;
+  font-size: 16px;
+  margin: 0 3px;
+}
+
+.navbar-auth .signup {
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media (max-width: 800px) {
+  .navbar-menu {
+    gap: 14px;
+  }
+  .navbar {
+    padding: 0 12px;
+    height: 48px;
+  }
+  .navbar-logo img {
+    height: 28px;
+    width: 28px;
+  }
+  .navbar-auth .login, .navbar-auth .signup {
+    font-size: 13px;
+  }
+}
+
+.footer {
+  background: #0B5678;
+  color: #fff;
+  padding: 40px 0 30px 0;
+  font-family: sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.footer-logo-title {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.footer-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-column {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-heading {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.footer-link {
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 2px;
+  transition: text-decoration 0.2s;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+.footer-contact {
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.footer-icon {
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+/* Responsive Styles */
+@media (max-width: 900px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 32px;
+  }
+  .footer-logo-title, .footer-column, .footer-contact {
+    flex: unset;
+    width: 100%;
+  }
+}

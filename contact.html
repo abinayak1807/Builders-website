@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connecting Dreams Banner</title>
+  <link rel="stylesheet" href="style.css">
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .dreams-banner {
+      position: relative;
+      width: 100%;
+      min-height: 380px;
+      height: 330px;
+      background: url('images/components_of_a_network.webp') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dreams-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(20, 90, 180, 0.48);
+      z-index: 1;
+    }
+    .dreams-content {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      color: #fff;
+      width: 90%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-left: 1rem;
+    }
+    .dreams-title {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      line-height: 1.18;
+      letter-spacing: 1px;
+    }
+    .dreams-subtitle {
+      font-size: 2.1rem;
+      font-weight: 500;
+      margin-left: 5px;
+    }
+    @media (max-width: 620px) {
+      .dreams-banner {
+        height: 148px;
+        min-height: 120px;
+      }
+      .dreams-title {
+        font-size: 1.45rem;
+      }
+      .dreams-subtitle {
+        font-size: 0.90rem;
+      }
+      .dreams-content {
+        padding-left: 0.5rem;
+      }
+    }
+     .main-contact-container {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 36px;
+      padding: 35px 10px 20px 10px;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .contact-form-box {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(30,30,30,0.06);
+      padding: 32px 32px 32px 32px;
+      flex: 2;
+      min-width: 320px;
+      margin-bottom: 18px;
+      max-width: 470px;
+    }
+    .info-boxes {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      min-width: 245px;
+    }
+    .contact-info-box, .social-box {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(30,30,30,0.10);
+      padding: 25px 21px 18px 21px;
+      margin-bottom: 0;
+    }
+    .contact-form-box h2 {
+      font-size: 1.28rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.97rem;
+      font-weight: 500;
+    }
+    .input-box {
+      width: 100%;
+      padding: 10px 8px;
+      margin-bottom: 16px;
+      border: 1.2px solid #c7c7c7;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #f8f8f8;
+      transition: border 0.2s;
+    }
+    .input-box:focus {
+      outline: none;
+      border: 1.2px solid #2636e3;
+      background: #fff;
+    }
+    textarea.input-box {
+      resize: vertical;
+      height: 88px;
+      min-height: 60px;
+      max-height: 200px;
+    }
+    .submit-btn {
+      background: #2636e3;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1rem;
+      width: 110px;
+      padding: 10px 0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.23s;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .submit-btn:hover {
+      background: #182490;
+    }
+    .contact-info-box h3 {
+      font-size: 1.16rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .info-item {
+      margin-bottom: 15px;
+      font-size: 0.99rem;
+    }
+    .info-label {
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+    .icon {
+      margin-right: 6px;
+      color: #2636e3;
+      font-size: 1.1rem;
+    }
+    .social-label {
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: block;
+      font-size: 1rem;
+    }
+    .social-icons {
+      display: flex;
+      gap: 18px;
+      margin-top: 6px;
+    }
+    .social-icons a {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      background: #f2f3f8;
+      color: #2636e3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+      font-size: 1.35rem;
+      border: 1px solid #e1e1e9;
+      text-decoration: none;
+    }
+    .social-icons a:hover {
+      background: #2636e3;
+      color: #fff;
+    }
+    @media (max-width: 950px) {
+      .main-contact-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        padding: 20px 4px 10px 4px;
+      }
+      .contact-form-box, .info-boxes {
+        max-width: none;
+      }
+      .info-boxes {
+        flex-direction: row;
+        gap: 10px;
+      }
+      .contact-info-box, .social-box {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+    @media (max-width: 650px) {
+      .main-contact-container {
+        flex-direction: column;
+        padding: 0 2px 2px 2px;
+      }
+      .info-boxes {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .contact-form-box, .contact-info-box, .social-box {
+        padding: 14px 7px 18px 7px;
+      }
+      .contact-form-box h2 {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+     <!-- Navbar HEADER -->
+<nav class="navbar">
+  <div class="navbar-logo">
+    <img src="images/logo.jpg" alt="Logo">
+  </div>
+  <ul class="navbar-menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="career.html">Career</a></li>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+  </ul>
+  <div class="navbar-auth">
+    <a href="login.html" class="login">Login</a>
+    <span class="divider">/</span>
+    <a href="signup.html" class="signup"><strong>Signup</strong></a>
+  </div>
+</nav><br><br>
+  <div class="dreams-banner">
+    <div class="dreams-overlay"></div>
+    <div class="dreams-content">
+      <div class="dreams-title">Connecting Dreams</div>
+      <div class="dreams-subtitle">Contact us Today!</div>
+    </div>
+  </div>
+   <div class="main-contact-container">
+    <!-- Contact Form -->
+    <form class="contact-form-box" id="contactForm">
+      <h2>Your Perfect Dreams Start with a Conversation!</h2>
+      <label class="form-label" for="fullname">Full Name*</label>
+      <input class="input-box" type="text" id="fullname" name="fullname" required>
+
+      <label class="form-label" for="phone">Phone Number*</label>
+      <input class="input-box" type="tel" id="phone" name="phone" required pattern="[0-9\s\-\+]{6,20}">
+
+      <label class="form-label" for="email">Email Address*</label>
+      <input class="input-box" type="email" id="email" name="email" required>
+
+      <label class="form-label" for="message">Enter Your message</label>
+      <textarea class="input-box" id="message" name="message"></textarea>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+    <!-- Info Boxes -->
+    <div class="info-boxes">
+      <div class="contact-info-box">
+        <h3>Contact Information</h3>
+        <div class="info-item">
+          <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
+          <span class="info-label">Address</span><br>
+          Magizh Builders,<br>
+          Ground Floor No.5 Bishop Wallers Avenue<br>
+          Mylapore, Chennai-600004, Tamilnadu
+        </div>
+        <div class="info-item">
+          <span class="icon"><i class="fa-solid fa-phone"></i></span>
+          <span class="info-label">Phone</span><br>
+          +91 123 456 789
+        </div>
+        <div class="info-item">
+          <span class="icon"><i class="fa-solid fa-envelope"></i></span>
+          <span class="info-label">Email</span><br>
+          magizhbuilders@gmail.com
+        </div>
+        <div class="info-item">
+          <span class="icon"><i class="fa-regular fa-clock"></i></span>
+          <span class="info-label">Business Hours</span><br>
+          Mon-Sat<br>
+          10:00 AM–7:00 PM
+        </div>
+      </div>
+      <div class="social-box">
+        <span class="social-label"><i class="fa-solid fa-user-group"></i> Connect with us</span>
+        <div class="social-icons">
+  <a href="https://www.linkedin.com/" 
+     title="LinkedIn" 
+     class="linkedin" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     aria-label="Visit our LinkedIn" 
+     id="linkedin-link">
+    <i class="fab fa-linkedin-in"></i>
+  </a>
+  <a href="https://www.instagram.com/" 
+     title="Instagram" 
+     class="instagram" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     aria-label="Visit our Instagram" 
+     id="instagram-link">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://www.facebook.com/" 
+     title="Facebook" 
+     class="facebook" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     aria-label="Visit our Facebook" 
+     id="facebook-link">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://www.youtube.com/" 
+     title="YouTube" 
+     class="youtube" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     aria-label="Visit our YouTube channel" 
+     id="youtube-link">
+    <i class="fab fa-youtube"></i>
+  </a>
+</div>
+
+      </div>
+    </div>
+  </div>
+  <!--Footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Logo and Title -->
+    <div class="footer-logo-title">
+      <div class="footer-logo">
+        <img src="your-logo.png" alt="Logo">
+      </div>
+      <span class="footer-title">Magizh Builders</span>
+    </div>
+    <!-- Menu -->
+    <div class="footer-column">
+      <div class="footer-heading">Pricing</div>
+      <a href="#" class="footer-link">About</a>
+      <a href="#" class="footer-link">Add Properties</a>
+    </div>
+    <!-- Legal -->
+    <div class="footer-column">
+      <div class="footer-heading">Legal</div>
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <a href="#" class="footer-link">Licence aggrement</a>
+      <a href="#" class="footer-link">Terms of use</a>
+      <a href="#" class="footer-link">Cookie Policy</a>
+    </div>
+    <!-- Contact -->
+    <div class="footer-contact">
+      <div class="footer-heading">Get In Touch</div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">📍</span>
+        <span>39, Kodambakkam Road,<br>Ethirj Nagar,West mambalam,<br>Chennai-600033,TamilNadu,<br>India.</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">📞</span>
+        <span>+91 123 456 789</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">✉️</span>
+        <span>Info@magizhbuilders.com</span>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for contacting us! We will get back to you soon.');
+    });
+  </script>
+</body>
+</html>

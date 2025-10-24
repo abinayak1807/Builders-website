@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Projects - luxury Properties</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff;
+    }
+    .banner-section {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #183153; /* fallback color */
+    }
+    .banner-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 1;
+    }
+    .banner-overlay {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(130, 157, 196, 0.7); /* blue color overlay */
+      z-index: 2;
+    }
+    .banner-content {
+      z-index: 3;
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .banner-content h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+    }
+    .banner-content h2 {
+      font-size: 3.5rem;
+      margin: 0;
+      font-weight: 700;
+    }
+    @media (max-width: 600px) {
+      .banner-section { height: 220px; }
+      .banner-content h1 { font-size: 1.5rem; }
+      .banner-content h2 { font-size: 1.1rem; }
+    }
+   
+     .property-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px;
+    max-width: 1150px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  .property-card, .property-card-complex {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(34,60,110,0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: box-shadow 0.3s;
+    padding-bottom: 20px;
+    width: 100%;
+  }
+  .property-card:hover, .property-card-complex:hover {
+    box-shadow: 0 5px 16px rgba(30,50,124,0.17);
+  }
+  .card-images {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    background-color: white;
+    border-radius: 12px 12px 0 0;
+  }
+  .card-images img {
+    border-radius: 10px;
+    object-fit: cover;
+    width: 320px;
+    height: 210px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: #eaeaea;
+  }
+  .card-info {
+    width: 90%;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2d2d38;
+    margin-bottom: 10px;
+  }
+  .property-icons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #474857;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+  }
+  .sqft {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 12px;
+  }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #f3f4f7;
+    color: #224f31;
+    border-radius: 12px;
+    padding: 5px 14px;
+    font-size: 1rem;
+    margin-top: 5px;
+  }
+  .status-badge .dot {
+    width: 12px;
+    height: 12px;
+    background: #249e56;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .card-images-complex {
+    display: flex;
+    width: 98%;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .main-img {
+    border-radius: 10px;
+    object-fit: cover;
+    width: 640px;
+    height: 390px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: #eaeaea;
+  }
+  .side-img-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .side-img {
+    border-radius: 10px;
+    object-fit: cover;
+    width: 325px;
+    height: 190px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: #eaeaea;
+  }
+  @media (max-width: 1000px) {
+    .main-img { width: 300px; height: 180px; }
+    .side-img { width: 130px; height: 100px; }
+    .card-images img { width: 45vw; height: 140px; }
+  }
+  </style>
+</head>
+<body>
+     <!-- Navbar HEADER -->
+<nav class="navbar">
+  <div class="navbar-logo">
+    <img src="images/logo.jpg" alt="Logo">
+  </div>
+  <ul class="navbar-menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="career.html">Career</a></li>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+  </ul>
+  <div class="navbar-auth">
+    <a href="login.html" class="login">Login</a>
+    <span class="divider">/</span>
+    <a href="signup.html" class="signup"><strong>Signup</strong></a>
+  </div>
+</nav><br><br>
+  <div class="banner-section">
+    <img src="images/202504090939-pr-banner-3.jpg" alt="Modern Cityscape" class="banner-bg"/>
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <h1>Our Projects</h1>
+      <h2>Luxury Properties</h2>
+    </div>
+  </div>
+   
+  <div class="property-list">
+
+  <div class="property-card-complex">
+    <div class="card-images-complex">
+      <img class="main-img" src="images/pexels-pixabay-248877.jpg" alt="Perungudi main">
+      <div class="side-img-col">
+        <img class="side-img" src="images/pexels-masoodaslami-19335256.jpg" alt="Perungudi small1">
+        <img class="side-img" src="images/pexels-sevenstormphotography-569661.jpg" alt="Perungudi small2">
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="card-title">Perungudi</div>
+      <div class="property-icons">
+        <span>Stilt + 16 Floors</span>
+        <span>2,00,000 Sq.ft</span>
+      </div>
+      <div class="status-badge"><span class="dot"></span>Ongoing</div>
+    </div>
+  </div>
+
+  <div class="property-card-complex">
+    <div class="card-images-complex">
+      <img class="main-img" src="images/john-fornander-Id7u0EkTjBE-unsplash.jpg" alt="Adampakkam main">
+      <div class="side-img-col">
+        <img class="side-img" src="images/john-fornander-tVzyDSV84w8-unsplash.jpg" alt="Adampakkam small1">
+        <img class="side-img" src="images/john-fornander-y3_AHHrxUBY-unsplash.jpg" alt="Adampakkam small2">
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="card-title">Adampakkam</div>
+      <div class="property-icons">
+        <span>Stilt + 1 Floors</span>
+        <span>68,000 Sq.ft</span>
+      </div>
+      <div class="status-badge"><span class="dot"></span>New Launch</div>
+    </div>
+  </div>
+
+  <div class="property-card-complex">
+    <div class="card-images-complex">
+      <img class="main-img" src="images/juan-verdaguer-aguerrebehere-0n94KqRz6rQ-unsplash.jpg" alt="Adampakkam main">
+      <div class="side-img-col">
+        <img class="side-img" src="images/kyle-ledyard-j0SEMnE_q04-unsplash.jpg" alt="Adampakkam small1">
+        <img class="side-img" src="images/alex-tyson-zaB7PIAOXrE-unsplash.jpg" alt="Adampakkam small2">
+      </div>
+    </div>
+    <div class="card-info">
+      <div class="card-title">Kodampakkam</div>
+      <div class="property-icons">
+        <span>Stilt + 1 Floors</span>
+        <span>90,000 Sq.ft</span>
+      </div>
+      <div class="status-badge"><span class="dot"></span>Ongoing</div>
+    </div>
+  </div>
+
+</div>
+<!--Footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Logo and Title -->
+    <div class="footer-logo-title">
+      <div class="footer-logo">
+        <img src="your-logo.png" alt="Logo">
+      </div>
+      <span class="footer-title">Magizh Builders</span>
+    </div>
+    <!-- Menu -->
+    <div class="footer-column">
+      <div class="footer-heading">Pricing</div>
+      <a href="#" class="footer-link">About</a>
+      <a href="#" class="footer-link">Add Properties</a>
+    </div>
+    <!-- Legal -->
+    <div class="footer-column">
+      <div class="footer-heading">Legal</div>
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <a href="#" class="footer-link">Licence aggrement</a>
+      <a href="#" class="footer-link">Terms of use</a>
+      <a href="#" class="footer-link">Cookie Policy</a>
+    </div>
+    <!-- Contact -->
+    <div class="footer-contact">
+      <div class="footer-heading">Get In Touch</div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">📍</span>
+        <span>39, Kodambakkam Road,<br>Ethirj Nagar,West mambalam,<br>Chennai-600033,TamilNadu,<br>India.</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">📞</span>
+        <span>+91 123 456 789</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">✉️</span>
+        <span>Info@magizhbuilders.com</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

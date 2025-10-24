@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Your Career Banner</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .career-hero {
+      position: relative;
+      width: 100vw;
+      min-height: 340px;
+      background: url('your-sky-image.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .career-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(36, 139, 222, 0.36); /* blue tint */
+      z-index: 1;
+    }
+    .career-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      text-align: left;
+      padding: 40px 24px 60px 24px;
+      margin: 0;
+    }
+    .career-path {
+      color: #e6ff4e;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .career-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      margin: 0 0 18px 0;
+      color: #fff;
+      line-height: 1.08;
+      word-spacing: 0.3em;
+    }
+    .career-sub {
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-top: 30px;
+      text-align: right;
+      text-shadow: 0 0 9px rgba(50,50,140,0.14);
+    }
+    @media (max-width: 720px) {
+      .career-title {
+        font-size: 2.0rem;
+        letter-spacing: 0.11em;
+      }
+      .career-content {
+        padding: 28px 8vw 35px 8vw;
+      }
+      .career-sub {
+        font-size: 1.1rem;
+        margin-top: 16px;
+      }
+    }
+    @media (max-width: 470px) {
+      .career-title {
+        font-size: 1.2rem;
+      }
+      .career-path {
+        font-size: 0.92rem;
+      }
+      .career-sub {
+        font-size: 0.93rem;
+      }
+    }
+    .career-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 36px 16px 0;
+      text-align: center;
+    }
+    .career-section h1 {
+      font-size: 2.8rem;
+      font-weight: 400;
+      margin-bottom: 0.4em;
+    }
+    .brand-strong {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5em;
+    }
+    .career-section .desc {
+      font-size: 1.06rem;
+      max-width: 760px;
+      margin: 0 auto 2.5em auto;
+      color: #222;
+      line-height: 1.4;
+    }
+    .career-section .hr-title {
+      font-size: 2rem;
+      font-weight: 400;
+      margin: 1.5em 0 0.3em 0;
+      letter-spacing: 0.03em;
+    }
+    .career-section .hr-name {
+      font-size: 2.1rem;
+      font-weight: 400;
+    }
+    @media (max-width: 620px) {
+      .career-section h1,
+      .brand-strong {
+        font-size: 1.4rem;
+      }
+      .career-section .desc {
+        font-size: 0.97rem;
+      }
+      .career-section .hr-title,
+      .career-section .hr-name {
+        font-size: 1.15rem;
+      }
+    }
+    .jobs-grid {
+      width: 100%;
+      max-width: 900px;
+      margin: 30px auto 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 32px;
+      justify-content: center;
+    }
+    .job-card {
+      background: #fff;
+      border-radius: 9px;
+      box-shadow: 0 2px 12px rgba(30,45,100,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 20px 26px 20px;
+      min-height: 210px;
+      transition: box-shadow 0.14s;
+    }
+    .job-card:hover {
+      box-shadow: 0 4px 18px rgba(32,60,210,.13);
+      transform: translateY(-2px);
+    }
+    .job-avatar-img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      background: #ececec;
+      border: 2px solid #e0e0e0;
+      display: block;
+    }
+    .job-title {
+      font-size: 1.11rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      text-align: center;
+    }
+    .job-location {
+      font-size: 0.98rem;
+      color: #222;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .apply-btn {
+      margin-top: auto;
+      padding: 7px 26px;
+      background: #2136ad;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.17s;
+      box-shadow: 0 2px 8px rgba(30,45,100,0.04);
+    }
+    .apply-btn:hover {
+      background: #061268;
+    }
+    @media (max-width: 650px) {
+      .jobs-grid {
+        grid-template-columns: 1fr;
+        gap: 18px 0;
+        padding: 0 8px;
+      }
+      .job-card {
+        padding: 25px 10px 20px 10px;
+      }
+    }
+     .gallery-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  max-width: 1020px;
+  margin: 40px auto;
+  padding: 10px 10px 20px 10px;
+  flex-wrap: wrap;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+}
+.gallery-grid img {
+  width: 230px;
+  height: 245px;
+  object-fit: cover;
+  border-radius: 11px;
+  box-shadow: 0 2px 10px rgba(68,70,90,0.06);
+  background: #eee;
+  display: block;
+}
+.gallery-content {
+  max-width: 330px;
+  min-width: 230px;
+  margin-left: 8px;
+}
+.gallery-content h2 {
+  margin: 0 0 5px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.22;
+}
+.gallery-content p {
+  font-size: 1.02rem;
+  color: #222;
+  margin: 12px 0 0 0;
+  line-height: 1.48;
+}
+.gallery-grid img.img-up {
+  margin-top: -19px;    /* Move 1 and 2 up */
+}
+.gallery-grid img.img-down {
+  margin-top: 24px;     /* Move 3 and 4 down */
+}
+
+@media (max-width: 840px) {
+  .gallery-section {
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .gallery-content {
+    margin-left: 0;
+    max-width: 95vw;
+  }
+  .gallery-grid img {
+    width: 42vw;
+    max-width: 210px;
+    height: 100px;
+  }
+}
+@media (max-width: 510px) {
+  .gallery-section {
+    gap: 14px;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 90px);
+    gap: 10px;
+  }
+  .gallery-grid img {
+    width: 88vw;
+    max-width: 98vw;
+    height: 70vw;
+  }
+  .gallery-content h2 {
+    font-size: 1.15rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+     <!-- Navbar HEADER -->
+<nav class="navbar">
+  <div class="navbar-logo">
+    <img src="images/logo.jpg" alt="Logo">
+  </div>
+  <ul class="navbar-menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="career.html">Career</a></li>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+  </ul>
+  <div class="navbar-auth">
+    <a href="login.html" class="login">Login</a>
+    <span class="divider">/</span>
+    <a href="signup.html" class="signup"><strong>Signup</strong></a>
+  </div>
+</nav><br><br>
+  <div class="career-hero" style="background-image:url('images/sky cloud.jpg');">
+    <div class="career-hero-overlay"></div>
+    <div class="career-content">
+      <span class="career-path">Sucees Path</span>
+      <div class="career-title">Build You Career</div>
+      <div class="career-sub">Your Future begins Here!</div>
+    </div>
+  </div>
+   <div class="career-section">
+    <h1>
+      Create Your Destiny with<br/>
+      <span class="brand-strong">Magizh Builders</span>
+    </h1>
+    <div class="desc">
+      Join us to Craft exceptional homes and create lasting impression. Explore current openings grow with us today.
+    </div>
+    <div class="hr-title">HR</div>
+    <div class="hr-name">Vasanth Kumar</div>
+  </div>
+   <div class="jobs-grid">
+    <div class="job-card">
+      <img class="job-avatar-img" src="images/user (2).png" alt="Other">
+      <div class="job-title">Admin</div>
+      <div class="job-location">Chennai</div>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+    <div class="job-card">
+      <img class="job-avatar-img" src="images/user (2).png" alt="Other">
+      <div class="job-title">Digital &amp; Marketing</div>
+      <div class="job-location">Chennai</div>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+    <div class="job-card">
+      <img class="job-avatar-img" src="images/user (2).png" alt="Other">
+      <div class="job-title">Civil Engineer</div>
+      <div class="job-location">Chennai</div>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+    <div class="job-card">
+     <img class="job-avatar-img" src="images/user (2).png" alt="Other">
+      <div class="job-title">Quality Surveyor</div>
+      <div class="job-location">Chennai</div>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+    <div class="job-card">
+      <img class="job-avatar-img" src="images/user (2).png" alt="Other">
+      <div class="job-title">Human Resources</div>
+      <div class="job-location">Chennai</div>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+    <div class="job-card">
+     <img class="job-avatar-img" src="images/user (2).png" alt="Other">
+      <div class="job-title">Other</div>
+      <div class="job-location">Chennai</div>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+  </div>
+  <div class="gallery-section">
+  <div class="gallery-grid">
+    <img class="img-up" src="images/0eb4b8fe077c9dd8e6e3449234405ab2.jpg" alt="Celebration 1" />
+    <img class="img-down" src="images/Corporate-Event-1.jpg" alt="Celebration 2" />
+    <img class="img-up" src="images/images3.jpg" alt="Celebration 3" />
+    <img class="img-down" src="images/team3.jpg" alt="Celebration 4" />
+  </div>
+  <div class="gallery-content">
+    <h2>Make your Dreams<br>Fulfill</h2>
+    <p>
+      Celebrating milestones, sharing moments.<br>
+      Explore the media stories that highlight our journey of excellence.
+    </p>
+  </div>
+</div>
+<!--Footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Logo and Title -->
+    <div class="footer-logo-title">
+      <div class="footer-logo">
+        <img src="your-logo.png" alt="Logo">
+      </div>
+      <span class="footer-title">Magizh Builders</span>
+    </div>
+    <!-- Menu -->
+    <div class="footer-column">
+      <div class="footer-heading">Pricing</div>
+      <a href="#" class="footer-link">About</a>
+      <a href="#" class="footer-link">Add Properties</a>
+    </div>
+    <!-- Legal -->
+    <div class="footer-column">
+      <div class="footer-heading">Legal</div>
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <a href="#" class="footer-link">Licence aggrement</a>
+      <a href="#" class="footer-link">Terms of use</a>
+      <a href="#" class="footer-link">Cookie Policy</a>
+    </div>
+    <!-- Contact -->
+    <div class="footer-contact">
+      <div class="footer-heading">Get In Touch</div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">📍</span>
+        <span>39, Kodambakkam Road,<br>Ethirj Nagar,West mambalam,<br>Chennai-600033,TamilNadu,<br>India.</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">📞</span>
+        <span>+91 123 456 789</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">✉️</span>
+        <span>Info@magizhbuilders.com</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

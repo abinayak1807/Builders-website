@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff;
+    }
+    .container {
+      display: flex;
+      min-height: 100vh;
+      align-items: stretch;
+    }
+    .left {
+      flex: 1;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .left img {
+      max-width: 95%;
+      height: auto;
+      display: block;
+      margin: 40px auto;
+      max-height: 80vh;
+    }
+    .right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 60px;
+      background: #fff;
+      min-width: 340px;
+    }
+    .login-form {
+      width: 100%;
+      max-width: 390px;
+      margin: auto;
+    }
+    .login-form h1 {
+      font-size: 2rem;
+      margin-bottom: 32px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .form-label {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      display: block;
+      color: #222;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #bbb;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+    .form-input:focus {
+      border-color: #1654b7;
+    }
+    .forgot {
+      color: #a9a9a9;
+      font-size: 0.97rem;
+      margin-bottom: 20px;
+      display: block;
+      text-align: right;
+      cursor: pointer;
+      user-select: none;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px 0;
+      background: #133cb3;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 10px;
+    }
+    .login-btn:hover {
+      background: #244bc6;
+    }
+    /* Responsive styles */
+    @media (max-width: 900px) {
+      .container { flex-direction: column; }
+      .left, .right { flex: unset; max-width: 100%; min-width: unset; }
+      .right { padding: 30px 12vw 35px 8vw; }
+    }
+    @media (max-width: 600px) {
+      .right { padding: 18px 4vw 24px 4vw; }
+      .login-form { max-width: 98vw; }
+      .left img { margin: 20px auto; }
+    }
+  </style>
+</head>
+<body>
+     <!-- Navbar HEADER -->
+<nav class="navbar">
+  <div class="navbar-logo">
+    <img src="images/logo.jpg" alt="Logo">
+  </div>
+  <ul class="navbar-menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="career.html">Career</a></li>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+  </ul>
+  <div class="navbar-auth">
+    <a href="login.html" class="login">Login</a>
+    <span class="divider">/</span>
+    <a href="signup.html" class="signup"><strong>Signup</strong></a>
+  </div>
+</nav><br><br>
+  <div class="container">
+    <div class="left">
+      <img src="images/building-construction-site-with-workers_1308-105178.jpg" alt="Construction Site Illustration"/>
+    </div>
+    <div class="right">
+      <form class="login-form" id="loginForm">
+        <h1>Login</h1>
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" class="form-input" autocomplete="email" required />
+
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" class="form-input" autocomplete="current-password" required />
+
+        <span class="forgot">Forget password?</span>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+    </div>
+  </div>
+  <!--Footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Logo and Title -->
+    <div class="footer-logo-title">
+      <div class="footer-logo">
+        <img src="your-logo.png" alt="Logo">
+      </div>
+      <span class="footer-title">Magizh Builders</span>
+    </div>
+    <!-- Menu -->
+    <div class="footer-column">
+      <div class="footer-heading">Pricing</div>
+      <a href="#" class="footer-link">About</a>
+      <a href="#" class="footer-link">Add Properties</a>
+    </div>
+    <!-- Legal -->
+    <div class="footer-column">
+      <div class="footer-heading">Legal</div>
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <a href="#" class="footer-link">Licence aggrement</a>
+      <a href="#" class="footer-link">Terms of use</a>
+      <a href="#" class="footer-link">Cookie Policy</a>
+    </div>
+    <!-- Contact -->
+    <div class="footer-contact">
+      <div class="footer-heading">Get In Touch</div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">📍</span>
+        <span>39, Kodambakkam Road,<br>Ethirj Nagar,West mambalam,<br>Chennai-600033,TamilNadu,<br>India.</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">📞</span>
+        <span>+91 123 456 789</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-icon">✉️</span>
+        <span>Info@magizhbuilders.com</span>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var password = document.getElementById('password').value.trim();
+      if (!email || !password) {
+        alert('Please enter both email and password.');
+        return;
+      }
+      // Replace alert with your own authentication logic as needed
+      alert('Login successful!');
+    });
+  </script>
+</body>
+</html>
